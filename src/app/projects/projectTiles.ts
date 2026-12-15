@@ -23,12 +23,15 @@ export type ProjectTile = {
   imageBleedBottom?: boolean;
   /** Renders a "Coming soon" placeholder in place of an image. */
   comingSoon?: boolean;
+  /** Small link shown at the right of the title row (needs `href`). */
+  ctaLabel?: string;
 };
 
 export const projectTiles: ProjectTile[] = [
   {
     id: "creator-tax-recommendation-engine",
     href: "/projects/creator-tax-recommendation-engine",
+    ctaLabel: "View HTML Prototype",
     label: "Cookie Finance Creator Tax Recommendation Engine",
     imageSrc: "/images/projects/creator-tax-recommendation-engine.png?v=1",
     imageAlt:
@@ -41,6 +44,7 @@ export const projectTiles: ProjectTile[] = [
   {
     id: "creator-tax-profile",
     href: "/projects/creator-tax-profile",
+    ctaLabel: "View HTML Prototype",
     label: "Cookie Finance Creator Tax Profile",
     imageSrc: "/images/projects/creator-tax-profile.png?v=2",
     imageAlt: "Cookie Finance Creator Tax Profile: tax return details, client info, return status and document requests.",

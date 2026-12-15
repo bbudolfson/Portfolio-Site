@@ -60,13 +60,36 @@ export function ProjectsIndexGrid() {
               <div className="projectsTileCardShell">
                 <TileFigure tile={tile} priority={index === 0} />
                 <div className="projectsTileMeta">
-                  {tile.href ? (
-                    <Link href={tile.href} className="projectsTileLabelLink">
-                      {label}
-                    </Link>
-                  ) : (
-                    label
-                  )}
+                  <div className="projectsTileTitleRow">
+                    {tile.href ? (
+                      <Link href={tile.href} className="projectsTileLabelLink">
+                        {label}
+                      </Link>
+                    ) : (
+                      label
+                    )}
+                    {tile.href && tile.ctaLabel ? (
+                      <Link href={tile.href} className="projectsTileCta">
+                        {tile.ctaLabel}
+                        <svg
+                          className="projectsTileCtaIcon"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M6 3.5 10.5 8 6 12.5"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </Link>
+                    ) : null}
+                  </div>
                   <p className="projectsTileOverviewText">{blurb}</p>
                   {tile.role ? (
                     <ul className="projectsTileOverviewPills">
