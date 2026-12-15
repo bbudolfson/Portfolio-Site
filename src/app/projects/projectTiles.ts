@@ -53,7 +53,7 @@ export const projectTiles: ProjectTile[] = [
     id: "account-connection-highlight",
     href: null,
     label: "Cookie Finance Account Connection Highlight",
-    imageSrc: "/images/projects/account-connection-highlight.png?v=1",
+    imageSrc: "/images/projects/account-connection-highlight.png?v=3",
     imageAlt:
       "Cookie Finance Account Connection Highlight: the final client dashboard with a highlighted teal Connect existing bank accounts card, beside a grid of eight earlier dashboard explorations.",
     colSpan: 12,
