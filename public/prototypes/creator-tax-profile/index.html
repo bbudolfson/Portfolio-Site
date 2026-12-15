@@ -1342,7 +1342,7 @@ const KEY = 'cookie-tax-profile-v7';
 /* Placeholder list until the real tax document types are confirmed */
 const DOC_TYPES = ['W-2', '1099', 'K-1', '1098', 'Prior year return', 'Retirement statement', 'Estimated tax payment', 'Closing statement', 'Year-end bank statement', 'Year-end credit card statement', 'Other tax document'];
 const SEED = () => ({
-  section:'sv-taxpayer-information', view:'profile', filter:'all', reqOpen:true,
+  section:'sv-taxpayer-information', view:'profile', filter:'all', reqOpen:false, cardCollapsed:true,
   docs:{'previousReturnFederalUpload|2025_Federal_Return_Miku.pdf':'final', 'w2Upload|W-2_HatsuneM_LLC_2026.pdf':'reviewed', 'contributions401kUpload|Rowan_401k_Year_End_Statement.pdf':'flagged'},
   docMeta:{'previousReturnFederalUpload|2025_Federal_Return_Miku.pdf':{by:'brent', at:'2027-02-26T14:05:00'}, 'w2Upload|W-2_HatsuneM_LLC_2026.pdf':{by:'maryn', at:'2027-02-24T10:12:00'}, 'contributions401kUpload|Rowan_401k_Year_End_Statement.pdf':{by:'priya', at:'2027-02-23T16:30:00'}},
   stage:1, waiting:false,
@@ -1365,6 +1365,7 @@ if (!PAGES[S.section]) S.section = 'sv-taxpayer-information';
 S.view = 'profile'; // Tax Profile opens first every time
 if (!S.formed) S.formed = '01/01/2024'; // matches the S Corp election effective date in the S Corp strategy
 if (S.noOffshore === undefined) S.noOffshore = true; // portfolio embed: client denied offshore consent by default
+S.cardCollapsed = true; S.reqOpen = false; // portfolio embed: client details and document requests start collapsed on every load
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const nowIso = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19); };
 function fmt(iso){
