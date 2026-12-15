@@ -62,7 +62,7 @@ export const projectTiles: ProjectTile[] = [
       "Cookie Finance Account Connection Highlight: the final client dashboard with a highlighted teal Connect existing bank accounts card, beside a grid of eight earlier dashboard explorations.",
     colSpan: 12,
     hoverBlurb:
-      "Exploring UI tweaks to the client dashboard to drive users toward the task of connecting their accounts to unlock the internal tax team.",
+      "Exploring UI tweaks to the client dashboard to drive users toward the task of connecting their accounts to unlock the internal tax team. A larger redesign is planned for the following tax season.",
     role: "Director & Lead Designer",
   },
   {
