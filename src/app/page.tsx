@@ -66,10 +66,9 @@ export default function Page() {
 
       <section className="profileGrid">
         <h1 className="heroTitle">
-          Product designer &amp; director with deep experience in team development and B2B SaaS for
-          enterprise companies. Persistent advocate of targeted, elegant solutions across complex
-          systems that alleviate friction, uncover efficiencies, and create value and delight for
-          their users and tech squads alike. Proponent of responsible AI.
+          Product design leader with a product owner&rsquo;s mindset and deep experience across B2B,
+          operations, and consumer-facing products. A player-coach who builds design systems,
+          develops teams, and uses AI as a force multiplier across the product process.
         </h1>
 
         <div className="profilePhotoColumn">
