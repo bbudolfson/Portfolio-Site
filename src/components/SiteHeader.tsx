@@ -42,7 +42,7 @@ export function SiteHeader({ active }: { active: ActiveNav }) {
             >
               Case Studies
             </Link>
-            <Link className={active === "resume" ? "topNavLink active" : "topNavLink"} href="/resume">
+            <Link className={active === "resume" ? "topNavLink active" : "topNavLink"} href="/resume" translate="no">
               Résumé
             </Link>
           </nav>
@@ -61,7 +61,7 @@ export function SiteHeader({ active }: { active: ActiveNav }) {
               >
                 Case Studies
               </Link>
-              <Link className={active === "resume" ? "topNavLink active" : "topNavLink"} href="/resume">
+              <Link className={active === "resume" ? "topNavLink active" : "topNavLink"} href="/resume" translate="no">
                 Résumé
               </Link>
             </nav>

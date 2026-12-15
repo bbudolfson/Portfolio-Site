@@ -17,7 +17,7 @@ export default function ResumePage() {
     <main className="container resumePageShell">
       <SiteHeader active="resume" />
 
-      <h1 className="projectsIndexHeading">Résumé</h1>
+      <h1 className="projectsIndexHeading" translate="no">Résumé</h1>
 
       <div className="resumeViewerStack">
         <div className="resumeViewer">
