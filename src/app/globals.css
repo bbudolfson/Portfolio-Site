@@ -1076,6 +1076,11 @@ h1.projectsFeaturedTitle {
 }
 
 /* Embedded HTML prototype project page (copy on top, full-width iframe below) */
+/* Keep the footer well out of view below the prototype */
+.projectsPrototypePage {
+  padding-bottom: max(200px, 50vh);
+}
+
 .projectsPrototypeCopy {
   max-width: 760px;
 }
