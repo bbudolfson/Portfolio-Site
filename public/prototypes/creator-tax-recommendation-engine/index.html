@@ -663,7 +663,9 @@ button.ck-month:hover { box-shadow: 0 0 0 2px var(--bg-muted-steel); }
 .sep-stat:last-child { padding-right: 0; }
 .sep-stat + .sep-stat { border-left: var(--border-1) solid var(--border-card-divider); }
 .sep-stat__info { color: var(--steel-600, #32658a); }
-@media (max-width: 960px) {
+.sep-stat__label { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .sep-stats { grid-template-columns: 1fr; }
   .sep-stat { padding: var(--space-6) 0; }
   .sep-stat:first-child { padding-top: 0; }
   .sep-stat:last-child { padding-bottom: 0; }
@@ -1107,7 +1109,7 @@ button.ck-month:hover { box-shadow: 0 0 0 2px var(--bg-muted-steel); }
             h('h1', { className: 'ck-client__greeting' }, 'Your Tax Recommendations'),
             h('div', { className: 'ck-client__tools' }, h(C.Icon, { name: 'magnifying-glass' }), h(C.Icon, { name: 'bell' }), h('span', { className: 'ck-avatar' }, 'H'))),
           h('div', { className: 'sep-stats' },
-            [[fmt(estTotal), 'Estimated tax savings'], [closed ? '$15,000' : '$15,000', closed ? 'Savings left on the table' : 'Tax savings still available'], [stratCount + '/8', closed ? 'Opted-in tax strategies' : 'Strategies you’re using']].map(function (s, i) {
+            [[fmt(estTotal), 'Estimated tax savings'], [closed ? '$15,000' : '$15,000', closed ? 'Savings left on the table' : 'Available tax savings'], [stratCount + '/8', closed ? 'Opted-in tax strategies' : 'Strategies you’re using']].map(function (s, i) {
               return h('div', { key: s[1], className: 'sep-stat' },
                 h(C.SpotIcon, { icon: 'currency-circle-dollar', size: 32, tone: 'teal' }),
                 h('div', null, h('div', { className: 'sep-stat__value' }, s[0], i === 2 ? h(C.Icon, { name: 'info', size: 18, className: 'sep-stat__info', label: 'More about your strategies' }) : null), h('div', { className: 'sep-stat__label' }, s[1])));
