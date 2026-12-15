@@ -454,6 +454,8 @@ button.ph:hover{color:var(--text-2)}
 .dc-h h2{flex:1;min-width:0;margin:0;font-size:var(--fs-card-title);line-height:var(--lh-card-title);font-weight:500;color:var(--text)}
 .dc-new{display:inline-flex;align-items:center;gap:10px;height:41px;padding:0 20px;border-radius:999px;background:var(--steel);color:#fff;font-weight:600;font-size:var(--fs-table);line-height:var(--lh-table);white-space:nowrap}
 .dc-new:hover{background:var(--steel-hover)}
+/* portfolio embed: icon-only New Document Request button on narrow screens */
+@container (max-width:760px){.dc-new{width:41px;padding:0;justify-content:center;gap:0}.dc-new-lbl{display:none}.dc-count{white-space:nowrap}}
 .dc-list{display:flex;flex-direction:column}
 .dc-row{display:flex;align-items:center;gap:12px;padding:4px 0;min-height:56px;border-bottom:1px solid var(--beige)}
 .dc-row:last-child{border-bottom:0}
@@ -1075,6 +1077,9 @@ button.pill{cursor:pointer;font-family:inherit}
 .client-b .cpanel dl{grid-template-columns:minmax(120px,190px) minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center}
 .client-b .cpanel .cp-rule{border:0;border-top:1px solid #c7c7c7;margin:16px 0}
 .cp-val{border:0;background:none;padding:0;font:inherit;font-weight:500;color:inherit;cursor:pointer}
+/* portfolio embed: offshore consent denied alert */
+.cp-alert{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px 14px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--bad) 28%,var(--surface));color:var(--text);font-weight:700;font-size:var(--fs-body);line-height:var(--lh-body)}
+.cp-alert-ic{width:44px;height:44px;flex-shrink:0;border-radius:10px;background:var(--bad);display:grid;place-items:center}
 .cp-val:hover{text-decoration:underline}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .client-b .cpanel.info{border-color:var(--line)}:root:not([data-theme="light"]) .client-b .cpanel .cp-rule{border-color:var(--line)}}
 :root[data-theme="dark"] .client-b .cpanel.info{border-color:var(--line)}
@@ -1339,6 +1344,7 @@ S.edits = {}; S.editFor = null; /* edits are retired: no overrides */
 if (!PAGES[S.section]) S.section = 'sv-taxpayer-information';
 S.view = 'profile'; // Tax Profile opens first every time
 if (!S.formed) S.formed = '01/01/2024'; // matches the S Corp election effective date in the S Corp strategy
+if (S.noOffshore === undefined) S.noOffshore = true; // portfolio embed: client denied offshore consent by default
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const nowIso = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19); };
 function fmt(iso){
@@ -1650,7 +1656,7 @@ function renderClient(){
         <dt>Tax Engagement Terms</dt><dd>Yes</dd>
         <dt>SMS Updates</dt><dd>No</dd>
         <dt>Offshore Consent</dt><dd><button class="cp-val" data-offshore title="Prototype: click to switch">${S.noOffshore ? 'No' : 'Yes'}</button></dd>
-      </dl><hr class="cp-rule"><dl class="cp-lock">
+      </dl>${S.noOffshore ? `<div class="cp-alert" role="note"><span class="cp-alert-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#fff"/><path d="M11 6v6" stroke="var(--bad)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.6" r="1.4" fill="var(--bad)"/></svg></span>Offshore consent denied</div>` : ''}<hr class="cp-rule"><dl class="cp-lock">
         <dt>Profile ${S.locked ? 'locked' : 'locks'}</dt><dd><button class="lockline" data-locktog title="Prototype: click to preview the ${S.locked ? 'unlocked' : 'locked'} view">${ph('lock-simple', 14)}${LOCK_DATE}</button></dd>
       </dl></section>
       <div class="status">
@@ -1689,7 +1695,7 @@ function renderReqs(){
   const banner = recent ? `<div class="dc-banner" role="status"><span class="dc-alert-n" aria-hidden="true">${recent}</span><span class="dcb-t"><span class="vh">${recent} </span>Document request${recent === 1 ? ' was' : 's were'} recently fulfilled</span><button class="dcb-view" data-reqfulfilled>View</button><button class="dcb-x" data-reqbannerx aria-label="Dismiss" title="Dismiss"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>` : '';
   const list = `${banner}${rows || '<p class="dc-empty">No open document requests.</p>'}`;
   document.getElementById('reqCard').innerHTML = `
-    <div class="dc-h"><h2>Document Requests${S.reqOpen ? '' : ` <span class="dc-count">${open.length} open</span>`}</h2>${!S.reqOpen && recent ? `<button class="dc-alert" data-reqfulfilled title="Show fulfilled requests"><span class="dc-alert-n" aria-hidden="true">${recent}</span><span class="vh">${recent} </span>fulfilled</button>` : ''}<button class="dc-new" data-reqnew><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH['plus']}</svg>New Document Request</button><button class="ctog" data-reqtog aria-expanded="${!!S.reqOpen}" aria-controls="dcList" aria-label="${S.reqOpen ? 'Collapse' : 'Expand'} document requests" title="${S.reqOpen ? 'Collapse' : 'Expand'}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="dc-h"><h2>Document Requests${S.reqOpen ? '' : ` <span class="dc-count">${open.length} open</span>`}</h2>${!S.reqOpen && recent ? `<button class="dc-alert" data-reqfulfilled title="Show fulfilled requests"><span class="dc-alert-n" aria-hidden="true">${recent}</span><span class="vh">${recent} </span>fulfilled</button>` : ''}<button class="dc-new" data-reqnew aria-label="New Document Request" title="New Document Request"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH['plus']}</svg><span class="dc-new-lbl">New Document Request</span></button><button class="ctog" data-reqtog aria-expanded="${!!S.reqOpen}" aria-controls="dcList" aria-label="${S.reqOpen ? 'Collapse' : 'Expand'} document requests" title="${S.reqOpen ? 'Collapse' : 'Expand'}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="dc-list" id="dcList" ${S.reqOpen ? '' : 'hidden'}>${list}</div>`;
   document.getElementById('reqCard').classList.toggle('collapsed', !S.reqOpen);
 }
