@@ -94,7 +94,7 @@ export const projectTiles: ProjectTile[] = [
       "AI Prototyping",
       "Enterprise UX",
     ],
-    imageSrc: "/images/projects/clockwork-shipment-ui.png?v=11",
+    imageSrc: "/images/projects/clockwork-shipment-ui.png?v=12",
     imageAlt: "Logixboard Outlook AI Email Companion.",
     colSpan: 12,
     hoverBlurb:
@@ -112,7 +112,7 @@ export const projectTiles: ProjectTile[] = [
       "Enterprise UX",
       "Design Systems",
     ],
-    imageSrc: "/images/projects/logixboard-cx-analytics-vision.png?v=4",
+    imageSrc: "/images/projects/logixboard-cx-analytics-vision.png?v=5",
     imageAlt: "Logixboard Customer Experience Analytics Design Vision.",
     colSpan: 12,
     hoverBlurb:
@@ -142,7 +142,7 @@ export const projectTiles: ProjectTile[] = [
       "Workshop Facilitation",
       "Org Design",
     ],
-    imageSrc: "/images/projects/design-principles-skills-career-matrix.png?v=1",
+    imageSrc: "/images/projects/design-principles-skills-career-matrix.png?v=2",
     imageAlt: "Company design principles, team skills assessment, and career matrix development.",
     colSpan: 12,
     hoverBlurb:
