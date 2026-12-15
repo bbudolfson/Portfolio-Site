@@ -1127,6 +1127,10 @@ button.pill{cursor:pointer;font-family:inherit}
 .client-b .cpanel dl:not(.cp-lock) dd{display:inline;margin:0}
 .client-b .cpanel dl:not(.cp-lock) dd::after{content:"";display:block;height:6px}
 .client-b .cpanel dl:not(.cp-lock) dd:last-child::after{height:0}
+.client-b .cpanel .cp-pair{display:flex;gap:8px;margin-bottom:6px}
+.client-b .cpanel .cp-pair dt{margin-right:0;flex-shrink:0}
+.client-b .cpanel .cp-pair dd{display:block;min-width:0}
+.client-b .cpanel .cp-pair dd::after{display:none}
 
 </style>
 <div class="app" id="app">
@@ -1661,9 +1665,9 @@ function renderClient(){
           : S.formed ? esc(S.formed) : `<span class="nofile">Not on file</span> <button class="linkbtn" data-formadd>Add</button>`}</dd>
         <dt>Filing Status</dt><dd>${esc(ANS.filingStatus)}</dd>
       </dl><hr class="cp-rule"><dl>
-        <dt>Current Address</dt><dd>${esc(addr(''))}</dd>
+        <div class="cp-pair"><dt>Current Address</dt><dd>${esc(addr(''))}</dd></div>
         <dt>Moved in 2026</dt><dd>${moved() ? `Yes · ${esc(val('movedIntoCurrentDate') || '')}` : 'No'}</dd>
-        ${moved() ? `<dt>Previous Address</dt><dd>${esc(addr('previous'))}</dd>` : ''}
+        ${moved() ? `<div class="cp-pair"><dt>Previous Address</dt><dd>${esc(addr('previous'))}</dd></div>` : ''}
         <dt>Residing State</dt><dd>VA</dd>
       </dl></section>
       <section class="cpanel info cp-int" aria-labelledby="cpInt"><h3 id="cpInt">Internal</h3><dl>
