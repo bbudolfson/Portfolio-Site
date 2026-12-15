@@ -50,7 +50,7 @@ export default function ClockworkProjectPage() {
         <figure className="projectsHeroFigure">
           <div className="projectsHeroFrame">
             <ProjectImage
-              src="/images/projects/clockwork-shipment-ui.png?v=12"
+              src="/images/projects/clockwork-shipment-ui.png?v=13"
               width={329}
               height={930}
               alt="Clockwork shipment add-in: in-transit shipment overview, details, route timeline, and collapsible sections."

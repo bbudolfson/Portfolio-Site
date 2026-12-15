@@ -76,7 +76,7 @@ export const projectTiles: ProjectTile[] = [
       "Data Visualization",
       "White Label",
     ],
-    imageSrc: "/images/projects/logixboard-customer-experience-portal.png?v=1",
+    imageSrc: "/images/projects/logixboard-customer-experience-portal.png?v=2",
     imageAlt: "Logixboard Customer Experience Portal.",
     colSpan: 12,
     hoverBlurb:
@@ -94,7 +94,7 @@ export const projectTiles: ProjectTile[] = [
       "AI Prototyping",
       "Enterprise UX",
     ],
-    imageSrc: "/images/projects/clockwork-shipment-ui.png?v=12",
+    imageSrc: "/images/projects/clockwork-shipment-ui.png?v=13",
     imageAlt: "Logixboard Outlook AI Email Companion.",
     colSpan: 12,
     hoverBlurb:
@@ -112,7 +112,7 @@ export const projectTiles: ProjectTile[] = [
       "Enterprise UX",
       "Design Systems",
     ],
-    imageSrc: "/images/projects/logixboard-cx-analytics-vision.png?v=5",
+    imageSrc: "/images/projects/logixboard-cx-analytics-vision.png?v=6",
     imageAlt: "Logixboard Customer Experience Analytics Design Vision.",
     colSpan: 12,
     hoverBlurb:
@@ -124,7 +124,7 @@ export const projectTiles: ProjectTile[] = [
     href: null,
     label: "Logixboard Design System",
     pills: ["Design systems", "Design leadership"],
-    imageSrc: "/images/projects/logixboard-design-system.png?v=8",
+    imageSrc: "/images/projects/logixboard-design-system.png?v=9",
     imageAlt: "Logixboard Design System.",
     colSpan: 12,
     hoverBlurb:
