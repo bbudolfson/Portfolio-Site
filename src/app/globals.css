@@ -1075,6 +1075,50 @@ h1.projectsFeaturedTitle {
   color: var(--text-secondary);
 }
 
+/* Embedded HTML prototype project page (copy on top, full-width iframe below) */
+.projectsPrototypeCopy {
+  max-width: 760px;
+}
+
+.projectsPrototypeFigure {
+  margin: var(--space-700) 0 0;
+}
+
+.projectsPrototypeFrame {
+  width: 100%;
+  height: min(82vh, 860px);
+  min-height: 560px;
+  border-radius: var(--projects-hero-mockup-radius);
+  overflow: hidden;
+  background: #f5f3ef;
+  box-shadow: 0 12px 40px rgba(44, 44, 42, 0.12);
+}
+
+.projectsPrototypeIframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.projectsPrototypeCaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-200);
+  flex-wrap: wrap;
+  margin-top: var(--space-200);
+  font-family: var(--app-font-body), var(--font-body);
+  font-size: var(--text-paragraph-medium-size);
+  line-height: var(--text-paragraph-medium-line-height);
+  color: var(--text-secondary);
+}
+
+.projectsPrototypeCaption a {
+  color: var(--link-default);
+  border-bottom: 1px solid var(--link-underline);
+}
+
 /* Like the label row before profile process points: small semi-bold secondary */
 h4.projectsHighlightsTitle {
   margin: 0 0 var(--space-200);

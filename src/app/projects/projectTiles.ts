@@ -27,14 +27,26 @@ export type ProjectTile = {
 
 export const projectTiles: ProjectTile[] = [
   {
-    id: "cookie-finance-brand-refresh",
-    href: null,
-    label: "Cookie Finance Brand Refresh",
-    imageAlt: "Cookie Finance Brand Refresh — coming soon.",
+    id: "creator-tax-recommendation-engine",
+    href: "/projects/creator-tax-recommendation-engine",
+    label: "Cookie Finance Creator Tax Recommendation Engine",
+    imageSrc: "/images/projects/creator-tax-recommendation-engine.png?v=1",
+    imageAlt:
+      "Cookie Finance Creator Tax Recommendation Engine: estimated savings summary and recommended tax strategies such as SEP IRA, S Corp, Home Office and Vehicle.",
     colSpan: 12,
-    comingSoon: true,
     hoverBlurb:
-      "Refreshing the product alongside the brand and marketing materials for a unified customer experience.",
+      "A personalized engine that surfaces the tax strategies each creator qualifies for, estimates what they could save, and guides them into getting started.",
+    role: "Director & Lead Designer",
+  },
+  {
+    id: "creator-tax-profile",
+    href: "/projects/creator-tax-profile",
+    label: "Cookie Finance Creator Tax Profile",
+    imageSrc: "/images/projects/creator-tax-profile.png?v=2",
+    imageAlt: "Cookie Finance Creator Tax Profile: tax return details, client info, return status and document requests.",
+    colSpan: 12,
+    hoverBlurb:
+      "A consolidation of tax information for Cookie Finance tax and accounting teams to complete a creator's taxes. Data pulls from multiple creator inputs and aligns to internal review processes and 3rd party tax filing software.",
     role: "Director & Lead Designer",
   },
   {
