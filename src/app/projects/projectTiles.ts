@@ -50,6 +50,18 @@ export const projectTiles: ProjectTile[] = [
     role: "Director & Lead Designer",
   },
   {
+    id: "account-connection-highlight",
+    href: null,
+    label: "Cookie Finance Account Connection Highlight",
+    imageSrc: "/images/projects/account-connection-highlight.png?v=1",
+    imageAlt:
+      "Cookie Finance Account Connection Highlight: the final client dashboard with a highlighted teal Connect existing bank accounts card, beside a grid of eight earlier dashboard explorations.",
+    colSpan: 12,
+    hoverBlurb:
+      "Exploring UI tweaks to the client dashboard to drive users toward the task of connecting their accounts to unlock the internal tax team.",
+    role: "Director & Lead Designer",
+  },
+  {
     id: "logixboard-customer-experience-portal",
     href: null,
     label: "Logixboard Customer Experience Portal",
