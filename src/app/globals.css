@@ -812,7 +812,9 @@ h2.capabilityTitle {
 }
 
 .projectsBackLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin: 0 0 var(--space-500);
   font-family: var(--app-font-body), var(--font-body);
   font-size: var(--text-paragraph-medium-size);

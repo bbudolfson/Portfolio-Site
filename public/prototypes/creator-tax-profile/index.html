@@ -1121,6 +1121,12 @@ button.pill{cursor:pointer;font-family:inherit}
 .client-b .cpanel dl.cp-lock{grid-template-columns:minmax(0,1fr) auto}
 .client-b .lockline{white-space:nowrap}
 .client-b .cpanel dl{align-items:start}
+/* portfolio embed: label sits right before its value, no column alignment */
+.client-b .cpanel dl:not(.cp-lock){display:block}
+.client-b .cpanel dl:not(.cp-lock) dt{display:inline;margin-right:8px}
+.client-b .cpanel dl:not(.cp-lock) dd{display:inline;margin:0}
+.client-b .cpanel dl:not(.cp-lock) dd::after{content:"";display:block;height:6px}
+.client-b .cpanel dl:not(.cp-lock) dd:last-child::after{height:0}
 
 </style>
 <div class="app" id="app">
