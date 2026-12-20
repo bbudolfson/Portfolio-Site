@@ -674,6 +674,18 @@ button.ck-month:hover { box-shadow: 0 0 0 2px var(--bg-muted-steel); }
   .sep-stat + .sep-stat { border-left: 0; border-top: var(--border-1) solid var(--border-card-divider); }
 }
 @media (max-width: 480px) { .prov__row { flex-wrap: wrap; row-gap: 0; } .prov__row .ck-btn { margin-left: auto; } }
+/* portfolio embed: side nav locked closed as an icon rail (a compact account bar on phones) */
+.sep-main{margin:0 auto}
+.ck-sidenav .sep-proto{display:none}
+@media (min-width:761px){
+  .ck-sidenav{width:72px;padding:24px 12px;gap:16px;align-items:center}
+  .ck-sidenav .ck-account{padding:0;box-shadow:none;background:none}
+  .ck-sidenav .ck-account__name,.ck-sidenav .ck-navitem__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ck-sidenav .ck-account>:last-child{display:none}
+  .ck-sidenav .ck-navitem{position:relative;width:44px;height:40px;padding:0;justify-content:center}
+  .ck-sidenav .ck-navitem.is-selected{height:44px}
+  .ck-sidenav .ck-navsep{width:32px;margin:0}
+}
 </style>
 </head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -1041,12 +1053,12 @@ button.ck-month:hover { box-shadow: 0 0 0 2px var(--bg-muted-steel); }
     NAV.forEach(function (g, gi) {
       if (gi) items.push(h('hr', { key: 'sep' + gi, className: 'ck-navsep' }));
       items.push(h('div', { key: 'g' + gi, className: 'ck-navgroup' }, g.map(function (it) {
-        return h('a', { key: it[1], href: '#', className: 'ck-navitem' + (it[2] ? ' is-selected' : ''), 'aria-current': it[2] ? 'page' : undefined, onClick: function (e) { e.preventDefault(); if (!it[2]) set({ toast: it[1] + ' isn’t part of this prototype' }); } },
-          h(C.Icon, { name: it[0], size: 20 }), it[1]);
+        return h('a', { key: it[1], href: '#', className: 'ck-navitem' + (it[2] ? ' is-selected' : ''), title: it[1], 'aria-current': it[2] ? 'page' : undefined, onClick: function (e) { e.preventDefault(); if (!it[2]) set({ toast: it[1] + ' isn’t part of this prototype' }); } },
+          h(C.Icon, { name: it[0], size: 20 }), h('span', { className: 'ck-navitem__label' }, it[1]));
       })));
     });
     return h('nav', { className: 'ck-sidenav', 'aria-label': 'Main' },
-      h('div', { className: 'ck-account' }, h('span', { className: 'sep-account-mono', 'aria-hidden': true }, 'H'), h('span', { className: 'ck-account__name' }, 'HatsuneM LLC'), h(C.Icon, { name: 'caret-down', size: 18 })),
+      h('div', { className: 'ck-account', title: 'HatsuneM LLC' }, h('span', { className: 'sep-account-mono', 'aria-hidden': true }, 'H'), h('span', { className: 'ck-account__name' }, 'HatsuneM LLC'), h(C.Icon, { name: 'caret-down', size: 18 })),
       items,
       h('div', { className: 'sep-proto', 'aria-label': 'Prototype controls' },
         h('div', { className: 'sep-proto__title' }, 'Prototype'),
